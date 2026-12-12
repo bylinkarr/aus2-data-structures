@@ -1,0 +1,18 @@
+<Solution>
+  <Project Path="apps/Cadastre/Cadastre.csproj" />
+  <Project Path="apps/PersistentPoi/PersistentPoi.csproj" />
+  <Project Path="apps/ServiceRegistry/ServiceRegistry.csproj" />
+  <Project Path="apps/SpatialPoi/SpatialPoi.csproj" />
+  <Project Path="src/DynamicHash/DynamicHash.csproj" />
+  <Project Path="src/ExtendibleHash/ExtendibleHash.csproj" />
+  <Project Path="src/HeapFile/HeapFile.csproj" />
+  <Project Path="src/KdTree/KdTree.csproj" />
+  <Project Path="src/QuadTree/QuadTree.csproj" />
+  <Project Path="src/QuadWithKDTree/QuadWithKDTree.csproj" />
+  <Project Path="tests/KdTree/KdTree.Tests.csproj" />
+  <Project Path="tests/ExtendibleStorage/ExtendibleStorage.Tests.csproj" />
+  <Project Path="tests/Spatial/Integration/Quad2Implementation.csproj" />
+  <Project Path="tests/Spatial/Spatial.Tests.csproj" />
+  <Project Path="tests/Storage/Storage.Tests.csproj" />
+  <Project Path="tests/Verification/Verification.csproj"/>
+</Solution>

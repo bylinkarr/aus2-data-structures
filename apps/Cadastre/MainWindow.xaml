@@ -1,0 +1,124 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="NeupauerPeterAus2.MainWindow" Title="Kataster · KD strom" Width="1240" Height="850" MinWidth="1000" MinHeight="700">
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+            <TextBlock Text="Kataster · KD strom" FontSize="26" FontWeight="SemiBold"/>
+            <TextBlock Text="AUS 2 · Dátové štruktúry v praxi" Foreground="#64748B" Margin="0,4,0,0"/>
+        </StackPanel>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="310"/>
+            </Grid.RowDefinitions>
+            <GroupBox Header="Parcely a nehnuteľnosti" MinHeight="220">
+                <DataGrid x:Name="datagrid" AutoGenerateColumns="False" MouseDoubleClick="datagrid_MouseDoubleClick">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Typ" Binding="{Binding Type}" Width="110"/>
+                        <DataGridTextColumn Header="GPS 1" Binding="{Binding GPSPosition1}" Width="200"/>
+                        <DataGridTextColumn Header="GPS 2" Binding="{Binding GPSPosition2}" Width="200"/>
+                        <DataGridTextColumn Header="Číslo" Binding="{Binding Number}" Width="80"/>
+                        <DataGridTextColumn Header="Popis" Binding="{Binding Desc}" Width="*"/>
+                        <DataGridTextColumn Header="Prekrytia" Binding="{Binding Zoznam}" Width="180"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+            <StackPanel Grid.Row="1">
+                <WrapPanel>
+                    <Button x:Name="btnGetAll" Content="Zobraziť objekty" Click="btnGetAll_Click"/>
+                    <Button Content="Zobraziť uzly KD stromu" Click="Button_Click"/>
+                    <Button x:Name="btnSave" Content="Export CSV" Click="btnSave_Click"/>
+                    <Button x:Name="btnLoad" Content="Import CSV" Click="btnLoad_Click"/>
+                    <TextBlock x:Name="txtWait" Text="Spracúvam…" Visibility="Hidden" VerticalAlignment="Center"/>
+                </WrapPanel>
+            </StackPanel>
+            <TabControl Grid.Row="2">
+                <TabItem Header="Generovanie a hľadanie">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <Grid Margin="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,12,0">
+                                <GroupBox Header="Generovanie dát">
+                                    <StackPanel>
+                                        <TextBlock Text="Počet parciel"/>
+                                        <TextBox x:Name="txtCountParcel" Text="100"/>
+                                        <TextBlock Text="Počet nehnuteľností"/>
+                                        <TextBox x:Name="txtCountProperties" Text="100"/>
+                                        <TextBlock Text="Prekrytie (%)"/>
+                                        <TextBox x:Name="txtPercentage" Text="20"/>
+                                        <Button x:Name="Generate" Content="Generovať" Click="Generate_Click"/>
+                                    </StackPanel>
+                                </GroupBox>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                                <GroupBox Header="Vyhľadávanie podľa GPS">
+                                    <StackPanel>
+                                        <TextBlock Text="GPS bod (napr. N 48,1; E 17,1)"/>
+                                        <TextBox x:Name="txtBoxFind" Text="N 48,1; E 17,1"/>
+                                        <Button x:Name="Find" Content="Nájsť parcely" Click="Find_Click"/>
+                                        <Button x:Name="Find2" Content="Nájsť nehnuteľnosti" Click="Find2_Click"/>
+                                        <TextBlock x:Name="txtErrorFormat" Text="Nesprávny formát GPS." Foreground="#B91C1C" Visibility="Hidden"/>
+                                    </StackPanel>
+                                </GroupBox>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <GroupBox Header="Vyhľadanie podľa dvoch bodov">
+                                    <StackPanel>
+                                        <TextBlock Text="Prvý bod"/>
+                                        <TextBox x:Name="txtBoxFind2" Text="N 48,1; E 17,1"/>
+                                        <TextBlock Text="Druhý bod"/>
+                                        <TextBox x:Name="txtBoxFind3" Text="N 49,1; E 18,1"/>
+                                        <Button x:Name="Find3" Content="Nájsť všetky objekty" Click="Find3_Click"/>
+                                    </StackPanel>
+                                </GroupBox>
+                            </StackPanel>
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>
+                <TabItem Header="Pridanie, úprava a odstránenie">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <Grid Margin="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,12,0">
+                                <GroupBox Header="Pridanie a úprava objektu">
+                                    <StackPanel>
+                                        <TextBlock Text="GPS pozícia 1"/>
+                                        <TextBox x:Name="txtBoxGPS1" Text=""/>
+                                        <TextBlock Text="GPS pozícia 2"/>
+                                        <TextBox x:Name="txtBoxGPS2" Text=""/>
+                                        <TextBlock Text="Číslo"/>
+                                        <TextBox x:Name="txtBoxNumber" Text=""/>
+                                        <TextBlock Text="Popis"/>
+                                        <TextBox x:Name="txtBoxDesc" Text=""/>
+                                        <Button x:Name="btnAddParcel" Content="Pridať parcelu" Click="btnAddParcel_Click"/>
+                                        <Button x:Name="btnAddProperty" Content="Pridať nehnuteľnosť" Click="btnAddProperty_Click"/>
+                                        <CheckBox x:Name="checkBoxUpdate" Content="Upravovanie (dvojklikom vyber objekt)" Margin="0,8"/>
+                                        <Button x:Name="btnEditParcel" Content="Upraviť parcelu" Click="btnEditParcel_Click"/>
+                                        <Button x:Name="btnEditProperty" Content="Upraviť nehnuteľnosť" Click="btnEditProperty_Click"/>
+                                    </StackPanel>
+                                </GroupBox>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <GroupBox Header="Odstránenie objektu">
+                                    <StackPanel>
+                                        <TextBlock Text="GPS bod objektu"/>
+                                        <TextBox x:Name="gpsToRemove" Text=""/>
+                                        <Button x:Name="btnDelete1" Content="Vybrať parcelu na odstránenie" Click="btnDelete1_Click"/>
+                                        <Button x:Name="btnDelete2" Content="Vybrať nehnuteľnosť na odstránenie" Click="Button_Click_1"/>
+                                        <TextBlock Text="Odstránenie dokončíš dvojklikom na výsledok." TextWrapping="Wrap" Foreground="#64748B"/>
+                                    </StackPanel>
+                                </GroupBox>
+                            </StackPanel>
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DockPanel>
+</Window>

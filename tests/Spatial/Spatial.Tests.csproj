@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Include only tree sources, without the imported demo applications and obj files. -->
+    <Compile Remove="Integration/**" />
+    <Compile Include="../../third_party/KDTree1/DataStructures/KDTree/*.cs;../../third_party/KDTree1/DataStructures/CustomQueue/*.cs;../../third_party/KDTree1/DataStructures/CustomStack/*.cs" />
+    <Compile Include="../../third_party/KDTree2/KDTree.cs;../../third_party/KDTree3/KDTree/*.cs;../../third_party/QuadTree1/QuadTree.cs;../../third_party/QuadTree3/QuadtreePoint/QuadTreeFloatPoint.cs" />
+    <Compile Include="Integration/Kd1Dependencies.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="data/*.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/KdTree/KdTree.csproj" />
+    <ProjectReference Include="../../src/QuadTree/QuadTree.csproj" />
+    <ProjectReference Include="Integration/Quad2Implementation.csproj" Aliases="Quad2" />
+    <ProjectReference Include="../../src/QuadWithKDTree/QuadWithKDTree.csproj" />
+  </ItemGroup>
+
+</Project>

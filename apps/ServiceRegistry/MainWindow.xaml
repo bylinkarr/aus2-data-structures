@@ -1,0 +1,123 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="NeupauerPeterAUS.MainWindow" Closing="Window_Closing" Title="Autoservis · Heap + rozšíriteľný hash" Width="1240" Height="850" MinWidth="1000" MinHeight="700">
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+            <TextBlock Text="Autoservis · Heap + rozšíriteľný hash" FontSize="26" FontWeight="SemiBold"/>
+            <TextBlock Text="AUS 2 · Dátové štruktúry v praxi" Foreground="#64748B" Margin="0,4,0,0"/>
+        </StackPanel>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <WrapPanel>
+                <TextBlock Text="Počet zákazníkov:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBox x:Name="customers" Text="100" Width="90"/>
+                <Button x:Name="Generate" Content="Generovať" Click="Generate_Click"/>
+                <Button x:Name="Load" Content="Obnoviť formuláre" Click="Load_Click"/>
+                <Button x:Name="Save" Content="Uložiť databázu" Click="Save_Click"/>
+                <Button x:Name="LoadToBox" Content="Obnoviť bloky" Click="LoadToBox_Click"/>
+            </WrapPanel>
+            <TabControl Grid.Row="1" Margin="0,12,0,0">
+                <TabItem Header="Zákazníci a návštevy">
+                    <Grid Margin="12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="180"/>
+                            <RowDefinition Height="180"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <GroupBox Header="Zákazník · dvojklik prenesie údaje do formulára">
+                            <DataGrid x:Name="datagrid" AutoGenerateColumns="False" MouseDoubleClick="datagrid_MouseDoubleClick">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Binding="{Binding ID}" Width="*"/>
+                                    <DataGridTextColumn Header="Meno" Binding="{Binding Name}" Width="*"/>
+                                    <DataGridTextColumn Header="Priezvisko" Binding="{Binding SurName}" Width="*"/>
+                                    <DataGridTextColumn Header="EČV" Binding="{Binding ECV}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </GroupBox>
+                        <GroupBox Grid.Row="1" Header="Návštevy · dvojklik vyberie návštevu">
+                            <DataGrid x:Name="datagrid2" AutoGenerateColumns="False" MouseDoubleClick="datagrid2_MouseDoubleClick">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Poradie" Binding="{Binding Position}" Width="*"/>
+                                    <DataGridTextColumn Header="Dátum" Binding="{Binding Date}" Width="*"/>
+                                    <DataGridTextColumn Header="Cena" Binding="{Binding Price}" Width="*"/>
+                                    <DataGridTextColumn Header="Popis" Binding="{Binding Desc}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </GroupBox>
+                        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,12,0">
+                                    <GroupBox Header="Nájsť zákazníka">
+                                        <StackPanel>
+                                            <TextBlock Text="ID zákazníka"/>
+                                            <TextBox x:Name="IdFind" Text=""/>
+                                            <Button x:Name="FindBzID" Content="Vyhľadať podľa ID" Click="FindBzID_Click"/>
+                                            <TextBlock Text="EČV vozidla"/>
+                                            <TextBox x:Name="ECVFind" Text=""/>
+                                            <Button x:Name="FindByECV" Content="Vyhľadať podľa EČV" Click="FindByECV_Click"/>
+                                            <Button x:Name="RemoveID" Content="Odstrániť podľa ID" Click="RemoveID_Click"/>
+                                            <Button x:Name="RemoveEcv" Content="Odstrániť podľa EČV" Click="RemoveEcv_Click"/>
+                                        </StackPanel>
+                                    </GroupBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                                    <GroupBox Header="Zákazník">
+                                        <StackPanel>
+                                            <TextBlock Text="Meno (najviac 15 znakov)"/>
+                                            <TextBox x:Name="NameBox" Text=""/>
+                                            <TextBlock Text="Priezvisko (najviac 20 znakov)"/>
+                                            <TextBox x:Name="SurNameBox" Text=""/>
+                                            <TextBlock Text="EČV (najviac 10 znakov)"/>
+                                            <TextBox x:Name="ECVBox" Text=""/>
+                                            <Button x:Name="Add" Content="Pridať zákazníka" Click="Add_Click"/>
+                                            <Button x:Name="Update" Content="Uložiť úpravu" Click="Update_Click"/>
+                                        </StackPanel>
+                                    </GroupBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <GroupBox Header="Servisná návšteva">
+                                        <StackPanel>
+                                            <TextBlock Text="Dátum (dd/MM/yyyy HH:mm:ss)"/>
+                                            <TextBox x:Name="DateBox" Text=""/>
+                                            <TextBlock Text="Cena"/>
+                                            <TextBox x:Name="PriceBox" Text=""/>
+                                            <TextBlock Text="Popis"/>
+                                            <TextBox x:Name="DescBox" Text=""/>
+                                            <TextBlock Text="ID zákazníka pre pridanie"/>
+                                            <TextBox x:Name="IdBoxAdd" Text=""/>
+                                            <Button x:Name="AddVisitById" Content="Pridať podľa ID" Click="AddVisitById_Click"/>
+                                            <TextBlock Text="EČV pre pridanie"/>
+                                            <TextBox x:Name="EcvBoxAdd" Text=""/>
+                                            <Button x:Name="AddVisitByEcv" Content="Pridať podľa EČV" Click="AddVisitByEcv_Click"/>
+                                            <Button x:Name="RemVisitId" Content="Odstrániť návštevu podľa ID" Click="RemVisitId_Click"/>
+                                            <Button x:Name="RemVisitEcv" Content="Odstrániť návštevu podľa EČV" Click="RemVisitEcv_Click"/>
+                                        </StackPanel>
+                                    </GroupBox>
+                                </StackPanel>
+                            </Grid>
+                        </ScrollViewer>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="Dátové bloky">
+                    <TabControl Margin="12">
+                        <TabItem Header="Heap súbor">
+                            <ListBox x:Name="ListBox1" FontFamily="Consolas" ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+                        </TabItem>
+                        <TabItem Header="Hash · ID">
+                            <ListBox x:Name="ListBox2" FontFamily="Consolas" ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+                        </TabItem>
+                        <TabItem Header="Hash · EČV">
+                            <ListBox x:Name="ListBox3" FontFamily="Consolas" ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+                        </TabItem>
+                    </TabControl>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DockPanel>
+</Window>

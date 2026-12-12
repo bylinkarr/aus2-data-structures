@@ -1,0 +1,164 @@
+﻿<Window x:Class="Sem1_Neupauer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Priestorové POI · KD / Quad / Quad + KD" Height="790" Width="1040" MinHeight="740" MinWidth="980"
+        Background="#F3F5F8">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="12,5"/>
+            <Setter Property="MinHeight" Value="28"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="5,3"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="MinHeight" Value="28"/>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="0,3,10,3"/>
+        </Style>
+        <Style TargetType="GroupBox">
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+    </Window.Resources>
+    <Grid x:Name="MainGrid" Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <GroupBox Header="Správa dát" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <StackPanel x:Name="TreeSelectionPanel" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Label Content="Dátová štruktúra:"/>
+                        <RadioButton x:Name="KDTreeOption" GroupName="TreeType" Content="KD strom" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                        <RadioButton x:Name="QuadTreeOption" GroupName="TreeType" Content="Quad strom" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                        <RadioButton x:Name="QKDTreeOption" GroupName="TreeType" Content="Quad KD strom" VerticalAlignment="Center"/>
+                        <Button Content="Potvrď" Margin="12,0,0,0" Click="InitializeTree_Click"/>
+                    </StackPanel>
+                    <StackPanel x:Name="GeneratePanel" Orientation="Horizontal" IsEnabled="False">
+                        <Label Content="Počet bodov:" Target="PocetBodov"/>
+                        <TextBox x:Name="PocetBodov" Text="1000" Width="120" Margin="0,0,10,0"/>
+                        <Button Content="Generuj" Width="100" Click="Generate_Click"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel x:Name="DataPanel" Grid.Column="1" VerticalAlignment="Center" IsEnabled="False">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Ulož do súboru" Width="135" Margin="0,0,8,0" Click="Save_Click"/>
+                        <Button Content="Načítaj zo súboru" Width="135" Click="Load_Click"/>
+                    </StackPanel>
+                    <Button Content="Zobraz všetky body" Click="ShowAll_Click"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+        <GroupBox x:Name="PoiGroup" Grid.Row="1" Header="{Binding ElementName=PoiGrid, Path=Items.Count}" HeaderStringFormat="Evidované body POI ({0})" Margin="0,0,0,10">
+            <DataGrid x:Name="PoiGrid" IsReadOnly="True" AutoGenerateColumns="False"
+                      CanUserAddRows="False" CanUserSortColumns="False" SelectionMode="Single"
+                      SelectionChanged="PoiGrid_SelectionChanged"
+                      EnableRowVirtualization="True" EnableColumnVirtualization="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Poradie" Binding="{Binding RowNumber}"/>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}"/>
+                    <DataGridTextColumn Header="Názov" Binding="{Binding Name}"/>
+                    <DataGridTextColumn Header="Šírka" Binding="{Binding Latitude}"/>
+                    <DataGridTextColumn Header="Dĺžka" Binding="{Binding Longitude}"/>
+                    <DataGridTextColumn Header="Popis" Binding="{Binding Description}"/>
+                    <DataGridTextColumn Header="Adresa" Binding="{Binding Address}"/>
+                    <DataGridTextColumn Header="Vytvorené" Binding="{Binding CreatedAt}"/>
+                    <DataGridTextColumn Header="Posledná úprava" Binding="{Binding UpdatedAt}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+        <Grid x:Name="FormsPanel" Grid.Row="2" IsEnabled="False">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <GroupBox Header="Vyhľadávanie">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Label Content="Šírka bodu / 1. rohu:" Target="HladanaSirka"/>
+                    <TextBox x:Name="HladanaSirka" Grid.Column="1" Margin="0,0,0,8"/>
+                    <Label Grid.Row="1" Content="Dĺžka bodu / 1. rohu:" Target="HladanaDlzka"/>
+                    <TextBox x:Name="HladanaDlzka" Grid.Row="1" Grid.Column="1" Margin="0,0,0,8"/>
+                    <Button Grid.Row="2" Grid.ColumnSpan="2" Content="Vyhľadaj podľa súradníc" Margin="0,0,0,12" Click="FindByGPS_Click"/>
+                    <Label Grid.Row="3" Content="Polomer (m):" Target="Polomer"/>
+                    <TextBox x:Name="Polomer" Grid.Row="3" Grid.Column="1" Margin="0,0,0,8"/>
+                    <Button Grid.Row="4" Grid.ColumnSpan="2" Content="Vyhľadaj v okruhu" Margin="0,0,0,12" Click="FindInRadius_Click"/>
+                    <Label Grid.Row="5" Content="Šírka 2. rohu:" Target="HladanaSirka2"/>
+                    <TextBox x:Name="HladanaSirka2" Grid.Row="5" Grid.Column="1" Margin="0,0,0,8"/>
+                    <Label Grid.Row="6" Content="Dĺžka 2. rohu:" Target="HladanaDlzka2"/>
+                    <TextBox x:Name="HladanaDlzka2" Grid.Row="6" Grid.Column="1" Margin="0,0,0,8"/>
+                    <Label Grid.Row="7" Content="Názov bodu:" Target="HladanyNazov"/>
+                    <Grid Grid.Row="7" Grid.Column="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="HladanyNazov" Margin="0,0,8,0"/>
+                        <Button Grid.Column="1" Content="Vyhľadaj" Click="FindByName_Click"/>
+                    </Grid>
+                </Grid>
+            </GroupBox>
+            <GroupBox Grid.Column="2" Header="Údaje bodu POI">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Label Content="Názov bodu:*" Target="NazovBodu"/>
+                    <TextBox x:Name="NazovBodu" Grid.Column="1" Margin="0,0,0,6"/>
+                    <Label Grid.Row="1" Content="Popis:" Target="PopisBodu"/>
+                    <TextBox x:Name="PopisBodu" Grid.Row="1" Grid.Column="1" TextWrapping="Wrap" AcceptsReturn="True" Height="48" VerticalScrollBarVisibility="Auto" Margin="0,0,0,6"/>
+                    <Label Grid.Row="2" Content="Zemepisná šírka:*" Target="SirkaBodu"/>
+                    <TextBox x:Name="SirkaBodu" Grid.Row="2" Grid.Column="1" Margin="0,0,0,6"/>
+                    <Label Grid.Row="3" Content="Zemepisná dĺžka:*" Target="DlzkaBodu"/>
+                    <TextBox x:Name="DlzkaBodu" Grid.Row="3" Grid.Column="1" Margin="0,0,0,6"/>
+                    <Label Grid.Row="4" Content="Adresa:" Target="AdresaBodu"/>
+                    <TextBox x:Name="AdresaBodu" Grid.Row="4" Grid.Column="1" Margin="0,0,0,6"/>
+                    <DockPanel Grid.Row="7" Grid.ColumnSpan="2" Margin="0,6,0,0" LastChildFill="False">
+                        <TextBlock Text="* Povinný údaj" VerticalAlignment="Center" Foreground="#555555"/>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Content="Pridaj" MinWidth="80" Margin="0,0,8,0" Click="Insert_Click"/>
+                            <Button Content="Zmeň" MinWidth="80" Margin="0,0,8,0" Click="Update_Click"/>
+                            <Button Content="Vymaž" MinWidth="80" Click="Delete_Click"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Grid>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Window>
